@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block body %}
+    <div class="container">
+        <h1 class="text-center">Add Employee</h1>
+    </div>
+    <div class="container">
+        <form action="" class="form d-flex flex-column gap-2" method="post">
+            <!-- <input type="number" placeholder="Enter employee id" class="form-control"> -->
+            <input type="text" name="name" placeholder="Enter employee name" class="form-control">
+            <input type="email" name="email" placeholder="Enter employee email" class="form-control">
+            <button type="submit" class="btn btn-primary">Add Employee</button>
+        </form>
+    </div>
+    <div class="container mt-4">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>EmpId</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                    
+                {% for e in emp %}
+                <tr key="{{e.empid}}">
+                    <td>{{loop.index}}</td>
+                    <td>{{e.name}}</td>
+                    <td>{{e.email}}</td>
+                    <td>
+                        <a href="/update/{{e.empid}}" type="button" class="btn btn-primary">Update</a>
+                        <a href="/delete/{{e.empid}}" type="button" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+            
+        
+        
+    </div>
+{% endblock  body %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<form action="/update/{{empid}}" method="post" class="container mt-4">
+    <input type="text" name="newname" placeholder="Enter employee name" class="form-control">
+    <button type="submit" class="btn btn-primary mt-3">Add Employee</button>
+</form>
+{% endblock body %}
